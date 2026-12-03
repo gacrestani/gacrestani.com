@@ -43,17 +43,11 @@ sections:
       background:
         color:
           light: 'rgba(128,128,128,0.14)'
-  - block: section-split
+  - block: publications-list
     id: publications
     content:
       title: 'Publications'
-      subtitle: ''
-      text: |-
-        <a href="https://www.biorxiv.org/content/10.64898/2026.02.25.708047v1" target="_blank" rel="noopener" class="text-xl sm:text-2xl font-bold no-underline text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400">Parallel adaptive responses to postponed reproduction increase lifespan and immune defense</a>
-
-        Gamboa-Santarosa KA\*, **Crestani GA**\*, Moran A, Modha D, Dugo HS, Abdoli M, Burke MK, Shahrestani P. (2026). *bioRxiv.* doi:&nbsp;[10.64898/2026.02.25.708047](https://doi.org/10.64898/2026.02.25.708047)
-
-        <span class="text-sm text-gray-500 dark:text-gray-400">Manuscript in review, invited for resubmission. \*Equal contribution.</span>
+      highlight: 'Crestani GA'
   - block: github-projects
     id: projects
     content:

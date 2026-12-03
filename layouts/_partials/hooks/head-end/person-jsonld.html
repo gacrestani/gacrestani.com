@@ -1,0 +1,25 @@
+{{/* schema.org Person for the site owner; HugoBlox only emits WebSite for person sites. */}}
+{{ if .IsHome }}
+  {{ $me := index hugo.Data.authors "me" }}
+  {{ $sameAs := slice }}
+  {{ range $me.links }}{{ if not (hasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+  {{ $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "@id" (printf "%s#person" site.BaseURL)
+    "name" $me.name.display
+    "givenName" $me.name.given
+    "familyName" $me.name.family
+    "url" site.BaseURL
+    "jobTitle" $me.role
+    "description" (site.Params.hugoblox.identity.description | plainify)
+    "sameAs" $sameAs
+  }}
+  {{ with index $me.affiliations (sub (len $me.affiliations) 1) }}
+    {{ $person = merge $person (dict "affiliation" (dict "@type" "CollegeOrUniversity" "name" .name "url" .url)) }}
+  {{ end }}
+  {{ with resources.GetMatch "media/authors/me.*" }}
+    {{ $person = merge $person (dict "image" .Permalink) }}
+  {{ end }}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{ end }}

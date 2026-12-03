@@ -1,3 +1,15 @@
+# Licences
+
+## Site content
+
+The content of this site (text, images and the CV) is © Giovanni A. Crestani and is
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Template code
+
+The site is built on the HugoBlox Academic CV template, which is distributed under
+the MIT licence below.
+
 The MIT License (MIT)
 
 Copyright © 2016-Present [**Lore Labs**](https://lore.tech).

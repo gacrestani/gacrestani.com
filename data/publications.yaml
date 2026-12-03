@@ -1,0 +1,17 @@
+# One entry per publication, newest first. Rendered by the publications-list block.
+# A trailing * on an author marks equal contribution.
+- title: Parallel adaptive responses to postponed reproduction increase lifespan and immune defense
+  url: https://www.biorxiv.org/content/10.64898/2026.02.25.708047v1
+  authors:
+    - Gamboa-Santarosa KA*
+    - Crestani GA*
+    - Moran A
+    - Modha D
+    - Dugo HS
+    - Abdoli M
+    - Burke MK
+    - Shahrestani P
+  year: 2026
+  venue: bioRxiv
+  doi: 10.64898/2026.02.25.708047
+  note: Manuscript in review, invited for resubmission. *Equal contribution.

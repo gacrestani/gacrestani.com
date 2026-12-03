@@ -21,11 +21,6 @@ removePathAccents: true
 ## PAGE OPTIONS
 ############################
 
-cascade:
-  - target:
-      path: /slides/**
-      kind: page
-    outputs: [HTML, present]
 
 ############################
 ## ADVANCED
@@ -33,7 +28,7 @@ cascade:
 
 build:
   writeStats: true
-enableGitInfo: false
+enableGitInfo: true
 summaryLength: 30
 pagination:
   pagerSize: 10
@@ -43,7 +38,7 @@ footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
 disableAliases: true
 outputs:
-  home: [HTML, RSS, headers, redirects, backlinks]
+  home: [HTML, RSS, backlinks]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
@@ -53,8 +48,6 @@ imaging:
 timeout: 600000
 taxonomies:
   author: authors
-  tag: tags
-  publication_type: publication_types
 markup:
   _merge: deep
   highlight:
