@@ -29,7 +29,8 @@ jobs:
   build:
     if: github.repository_owner != 'HugoBlox'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 15 rather than 10: the first, uncached TeX Live install for the CV is slow
+    timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
@@ -125,6 +126,32 @@ jobs:
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v5
+
+    # Site-specific (not part of the HugoBlox template): the CV is compiled from
+    # cv/main.tex and served at /uploads/cv.pdf. Re-add these two steps if a
+    # template upgrade replaces this file.
+    - name: Setup TeX Live
+      uses: TeX-Live/setup-texlive-action@v4
+      with:
+        packages: |
+          scheme-basic
+          latexmk
+          libertine
+          newtx
+          fontaxes
+          mweights
+          xkeyval
+          kastrup
+          xstring
+          iftex
+          etoolbox
+          enumitem
+
+    - name: Build CV
+      run: |
+        latexmk -pdf -cd -interaction=nonstopmode -halt-on-error cv/main.tex
+        mkdir -p static/uploads
+        cp cv/main.pdf static/uploads/cv.pdf
 
     - name: Build with Hugo
       env:

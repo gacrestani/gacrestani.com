@@ -11,7 +11,7 @@ It is a single-page site built with [Hugo](https://gohugo.io) and the [HugoBlox]
 | Bio, role, affiliations, education, experience, links | `data/authors/me.yaml` |
 | Page sections (research, projects, teaching) | `content/_index.md` |
 | Publications | `data/publications.yaml` |
-| CV | `static/uploads/cv.pdf` (replace the file, keep the name) |
+| CV | `cv/main.tex` (LaTeX source; the PDF is built on deploy) |
 | Portrait | `assets/media/authors/me.jpg` |
 | Link-preview image | `assets/media/sharing.jpg` (1200x630) |
 | Theme, site description, analytics | `config/_default/params.yaml` |
@@ -44,9 +44,23 @@ podman run --rm --userns=keep-id --security-opt label=disable \
 
 Then open <http://localhost:1313>. The Hugo version should match `hugoblox.yaml`.
 
+## CV
+
+The CV is written in LaTeX at `cv/main.tex`. The build workflow compiles it and publishes the result at `/uploads/cv.pdf`; the PDF is not committed.
+
+To build it locally (here in a toolbox named `latex` that has TeX Live):
+
+```sh
+toolbox run -c latex latexmk -pdf -cd cv/main.tex
+```
+
+For the local site preview to show the CV, copy `cv/main.pdf` to `static/uploads/cv.pdf`. Both files are ignored by git.
+
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. Pull requests get a build check from `build.yml`.
+
+`build.yml` also compiles the CV, so a LaTeX error in `cv/main.tex` fails the build and blocks the deploy. The two CV steps are an addition to the template's workflow; re-add them if a template upgrade replaces the file.
 
 Template upgrades are manual: run the "Upgrade HugoBlox" workflow from the Actions tab and review the pull request it opens.
 

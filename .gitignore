@@ -45,6 +45,15 @@ node_modules/
 pagefind/
 static/pagefind/
 
+# CV: compiled from cv/main.tex by the build workflow, never committed
+static/uploads/cv.pdf
+cv/*.pdf
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.out
+cv/*.synctex.gz
+
 # ============================================================================
 # Operating System
 # ============================================================================
