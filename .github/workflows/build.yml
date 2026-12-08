@@ -147,37 +147,6 @@ jobs:
           etoolbox
           enumitem
           xcolor
-          hyperref
-          url
-          oberdiek
-          amsmath
-          tools
-          fancyhdr
-          geometry
-          graphics
-          graphics-def
-          graphics-cfg
-          l3backend
-          kvoptions
-          kvsetkeys
-          kvdefinekeys
-          pdfescape
-          pdftexcmds
-          hycolor
-          letltxmacro
-          auxhook
-          rerunfilecheck
-          refcount
-          gettitlestring
-          atbegshi
-          atveryend
-          bitset
-          bigintcalc
-          intcalc
-          etexcmds
-          infwarerr
-          ltxcmds
-          uniquecounter
 
     - name: Build CV
       run: |
