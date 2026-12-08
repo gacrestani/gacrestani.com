@@ -1,0 +1,296 @@
+% --- LaTeX CV Template - S. Venkatraman ---
+
+% --- Set document class and font size ---
+
+\documentclass[letterpaper, 11pt]{article}
+
+% --- Package imports ---
+
+\usepackage{enumitem, longtable, amsmath, array, fancyhdr}
+
+% --- Page layout settings ---
+
+% Set page margins
+\usepackage[left=1in, right=1in, bottom=1in, top=1in, headheight=15pt, headsep=0in, footskip=.4in]{geometry}
+
+% Set line spacing
+\renewcommand{\baselinestretch}{1.0}
+
+% --- Page formatting settings ---
+
+\usepackage[dvipsnames]{xcolor}
+\colorlet{accent}{MidnightBlue}
+
+% Set font to Libertine, including math support
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+
+% hyperref is loaded last so it can patch the packages above
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent}
+
+% Footer: name, last-updated date (set by hand), page X of Y
+\newcommand{\lastupdated}{December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Giovanni Alberto Crestani}
+\fancyfoot[C]{\small Last updated: \lastupdated}
+\fancyfoot[R]{\small Page \thepage\ of \pageref*{LastPage}}
+
+% Define font size and color for section headings and subheadings
+\newcommand{\headingfont}{\Large\color{accent}}
+\newcommand{\subheading}[1]{{\large\itshape #1}}
+
+% Separator used in the header and in teaching lines
+\newcommand{\sep}{$\;\boldsymbol{\cdot}\;$}
+
+% --- CV section settings ---
+
+% Note: each section of this table (Education, Awards, Publications etc.) is
+% stored in a two-column table. The left-hand column is narrow (1 inch) and is
+% meant to store dates. The right-hand column is wide (5.2 inches) and stores
+% the main text.  Sections in which each entry might have multiple lines
+% (e.g., Education) are stored in a 'SectionTable' environment). Sections in
+% which each entry might just have one line are stored in a 'SectionTableSingleSpace'
+% environment. The only difference between the two environments is the line
+% spacing between each entry. Both environments take one argument, which is the
+% title of the section. See main document for how these environments are used.
+
+% Left-hand column for dates; right-hand column is ragged-right to avoid
+% hyphenation in a narrow measure
+\newcolumntype{R}{>{\raggedleft}p{1in}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{5.2in}}
+
+% Define 'SectionTable' environment
+\newenvironment{SectionTable}[1]{
+	\renewcommand*{\arraystretch}{1.3}
+	\setlength{\tabcolsep}{10pt}
+	\begin{longtable}{@{}RL@{}} & #1 \\*}
+{\end{longtable}\vspace{-0.8cm}}
+
+% Define 'SectionTableSingleSpace' environment
+\newenvironment{SectionTableSingleSpace}[1]{
+	\renewcommand*{\arraystretch}{1.15}
+	\setlength{\tabcolsep}{10pt}
+	\begin{longtable}{@{}RL@{}} & #1 \\*[0.4em]}
+{\end{longtable}\vspace{-.3cm}}
+
+% --- Document starts here ---
+
+\begin{document}
+
+% --- Name and contact information ---
+\begin{SectionTable}{\Huge Giovanni Alberto Crestani} &
+Department of Integrative Biology, Oregon State University \newline
+\href{mailto:crestang@oregonstate.edu}{crestang@oregonstate.edu} \sep
+\href{https://gacrestani.com/}{gacrestani.com} \newline
+ORCID: \href{https://orcid.org/0009-0007-4470-4041}{0009-0007-4470-4041} \sep
+GitHub: \href{https://github.com/gacrestani}{github.com/gacrestani}
+\vspace{0.5em}
+
+\textbf{Research interests:} the genomic basis of adaptation and life-history evolution, studied through experimentally evolved \textit{Drosophila melanogaster} populations.
+\end{SectionTable}
+
+% --- Section: Education ---
+\begin{SectionTable}{\headingfont Education}
+
+2022 -- Present &
+\textbf{Oregon State University} -- Corvallis, OR, USA \newline
+PhD in Integrative Biology, expected June 2028 (advanced to candidacy Fall 2025) \newline
+Dissertation (working title): \textit{Genetics of} Drosophila melanogaster \textit{populations experimentally evolved for postponed reproduction} \newline
+Advisor: Dr. Molly K. Burke \\
+
+2016 -- 2022 &
+\textbf{Universidade Federal de Santa Catarina} -- Florianópolis, SC, Brazil \newline
+B.Sc. in Biological Sciences \newline
+Thesis: \textit{A quantitative analysis pipeline for single-cell transcriptomic data in the context of induced pluripotent stem cells} \newline
+Advisor: Dr. Edroaldo Lummertz da Rocha
+
+\end{SectionTable}
+
+% --- Section: Research Experience ---
+\begin{SectionTable}{\headingfont Research Experience}
+
+2022 -- Present &
+\textbf{Graduate Research Assistant, Burke Lab} -- Oregon State University, Corvallis, OR, USA \newline
+Advisor: Dr. Molly K. Burke
+\begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+	\item Investigate the genomic basis of adaptation to postponed reproduction in experimentally evolved \textit{Drosophila melanogaster} populations using pooled sequencing.
+	\item Develop reproducible Nextflow workflows for variant calling from pool-seq data on HPC systems.\end{itemize} \\
+
+2015 -- 2022 &
+\textbf{Undergraduate Researcher} -- Universidade Federal de Santa Catarina, Florianópolis, SC, Brazil \newline
+Worked in six distinct research projects across multiple laboratories under the mentorship of various principal investigators; began as a volunteer researcher in 2015, before enrolling. \\
+
+2019 &
+\textbf{Intern} -- Núcleo Ressacada de Pesquisas em Meio Ambiente, Florianópolis, SC, Brazil \newline
+Collected samples of hydrocarbon-contaminated groundwater; performed metagenomic analysis on soil bacteria, fungi \& archaea data; developed automation tools with Python; and implemented git workflows.
+
+\end{SectionTable}
+
+% --- Section: Publications ---
+\begin{SectionTable}{\headingfont Publications}
+
+& \subheading{Preprints \& manuscripts in review} \\*
+
+2026 &
+Sandoval-Powers M, \textbf{Crestani GA}, Dugo HS, Shearman E and Burke MK (2026). Adaptive responses to antifungal selection depend on dose and drug combination in experimentally evolved yeast. \textit{bioRxiv}. DOI: \href{https://doi.org/10.64898/2026.10.28.759463}{10.64898/2026.10.28.759463}. \\
+
+&
+Gamboa-Santarosa AK$^\dagger$, \textbf{Crestani GA}$^\dagger$, Moran A, Modha D, Dugo HS, Mansour A, Burke MK and Shahrestani P (2026). Parallel adaptive responses to postponed reproduction increase lifespan and immune defense. \textit{bioRxiv}. DOI: \href{https://doi.org/10.64898/2026.02.25.708047}{10.64898/2026.02.25.708047}. \newline
+\textit{Manuscript in review, invited for resubmission.} $^\dagger$\textit{Equal contribution.} \newline
+Contribution: data analysis and most of the writing; corresponding author.
+
+\end{SectionTable}
+
+% --- Section: Open Source Computational Tools ---
+\begin{SectionTable}{\headingfont Open Source Computational Tools}
+
+2024 &
+\textbf{Burke Lab Variant Calling Nextflow Pipeline} \newline
+Modular workflow for variant calling and filtering of pool-seq genomic data with GATK4, designed for SLURM-managed HPC clusters. Developed for evolutionary genomics research in the Burke Lab. \newline
+\href{https://github.com/gacrestani/burke_lab_pipeline}{github.com/gacrestani/burke\_lab\_pipeline} \\
+
+2022 &
+\textbf{iPSC Pipeline} \newline
+Reproducible workflow for analyzing single-cell transcriptomic data of induced pluripotent stem cells (iPSCs) using Snakemake and Singularity containers. Developed as the final undergraduate thesis project at UFSC. \newline
+\href{https://github.com/gacrestani/iPSC-Pipeline}{github.com/gacrestani/iPSC-Pipeline} \\
+
+2021 &
+\textbf{Dichotomous Key App} \newline
+Browser-based application for running dichotomous keys, written in JavaScript/HTML. Created for undergraduate coursework in plant systematics (in Portuguese). \newline
+\href{https://github.com/gacrestani/chave_dicotomica}{github.com/gacrestani/chave\_dicotomica}
+
+\end{SectionTable}
+
+% --- Section: Fellowships & Awards ---
+\begin{SectionTableSingleSpace}{\headingfont Fellowships \& Awards}
+
+& \subheading{Fellowships \& scholarships} \\*[0.2em]
+
+2026 &
+\textbf{Paul \& Mary Roberts Graduate Fellowship}, Oregon State University, \$4,000 \newline
+\textit{For graduate students whose work prominently features evolutionary biology.} \\
+
+&
+\textbf{Oregon Lottery Graduate Scholarship}, Oregon State University, \$4,200 \\
+
+2022 &
+\textbf{Provost's Distinguished Scholarship}, Oregon State University, \$3,253 \\[1em]
+
+& \subheading{Research, travel \& service awards} \\*[0.2em]
+
+2023 -- 2026 &
+\textbf{Integrative Biology Research Award}, Oregon State University, \$750 each \newline
+\textit{Awarded in 2023 (TAGC24), 2024 (Dros25) and 2026 (visit to a collaborator's lab).} \\
+
+2025 &
+\textbf{Integrative Biology \textit{Castor canadensis} Award}, Oregon State University, \$500 \newline
+\textit{For service to the Department of Integrative Biology and its members.} \\
+
+2023 &
+\textbf{Scholarly Presentation Award}, Oregon State University, \$555 \newline
+\textit{To present research at TAGC24.}
+\end{SectionTableSingleSpace}
+
+% --- Section: Conference Presentations ---
+\begin{SectionTable}{\headingfont Conference Presentations}
+
+& \subheading{Talks} \\*
+
+2025 &
+\textbf{Crestani GA}, Walsh K, Moran A, Dugo HS, Shahrestani P and Burke MK. Experimental evolution for postponed reproduction extends lifespan in \textit{Drosophila melanogaster}. OSU Graduate Science Research Showcase; Corvallis, OR, USA. \\
+
+&
+\textbf{Crestani GA}, Walsh K, Moran A, Dugo HS, Shahrestani P and Burke MK. Genomics of experimentally-evolved postponed reproduction in \textit{Drosophila melanogaster}. BGSS25; Corvallis, OR, USA. \\
+
+& \subheading{Posters} \\*
+
+2024 -- 2025 &
+\textbf{Crestani GA}, Walsh K, Moran A, Dugo HS, Shahrestani P and Burke MK. Genomics of experimentally-evolved postponed reproduction in \textit{Drosophila melanogaster}. \newline
+Presented at EVO-WIBO; Blaine, WA, USA (2025), Dros25; San Diego, CA, USA (2025), and TAGC24; Washington, D.C., USA (2024). \\
+
+2023 &
+\textbf{Crestani GA}, Walsh K, Moran A, Dugo HS, Shahrestani P and Burke MK. Experimental evolution for postponed reproduction improves longevity and immune defense in \textit{Drosophila melanogaster}. Evolution 2023; Albuquerque, NM, USA. \\
+
+2019 &
+\textbf{Crestani GA}, Matteoli FP, Liedke AMR, Schneider MR and Giachini AJ. High-throughput sequencing of groundwater bacterial communities from petroleum hydrocarbon. Applied Microbiology Symposium; Rio Claro, São Paulo, Brazil.
+
+\end{SectionTable}
+
+% --- Section: Teaching Experience ---
+\begin{SectionTable}{\headingfont Teaching Experience}
+
+Summer 2026 &
+\textbf{Lecturer, BI 221 -- Principles of Biology: Cells (OSU)} \newline
+Introductory biology for majors. Covers core concepts of cell and molecular biology, including genetics, metabolism, and the flow of information from DNA to proteins. \newline
+\textit{Enrollment: 40 students} \sep \textit{Average Student Evaluation: 5.6 / 6.0.} \\
+
+2025 -- 2026 &
+\textbf{Teaching Assistant, BI 103 -- Human Biology: Anatomy, Physiology, Disease (OSU)} \newline
+Introductory biology for non-majors. Covers human biology with emphasis on health, disease, and current scientific issues, with hands-on labs. \newline
+\textit{Enrollment: 80 students} \sep \textit{Average Student Evaluation: 5.4 / 6.0.} \\
+
+Fall 2025 &
+\textbf{Teaching Assistant, BI 101 -- Environmental Biology: Ecology, Conservation, Global Change (OSU)} \newline
+Introductory biology for non-majors. Covers ecosystems, biodiversity, species interactions, human impacts, and conservation biology in the context of current issues in science and society. \newline
+\textit{Enrollment: 80 students} \sep \textit{Average Student Evaluation: 5.3 / 6.0.} \\
+
+Spring 2025 &
+\textbf{Teaching Assistant, BI 319 -- Theory, Practice and Discourse in the Life Sciences (OSU)} \newline
+Covers the practice of science and critical evaluation of scientific claims through writing, discussion, and presentations, with emphasis on ethics and science communication. \newline
+\textit{Enrollment: 43 students} \sep \textit{Average Student Evaluation: 5.7 / 6.0.} \\
+
+2023 -- 2024 &
+\textbf{Teaching Assistant, BI 223 -- Principles of Biology: Populations (OSU)} \newline
+Taught across three academic terms. Introductory biology for majors. Covers fundamental concepts in diversity, evolution, and ecology at the population level and above. \newline
+\textit{Enrollment: 24--39 students} \sep \textit{Average Student Evaluation: 5.7 / 6.0.} \\
+
+2023 &
+\textbf{Teaching Assistant, BI 222 -- Principles of Biology: Organisms (OSU)} \newline
+Introductory biology for majors. Covers key concepts in plant and animal physiology, evolution, energy transformation, and organismal structure and function. \newline
+\textit{Enrollment: 37 students} \sep \textit{Average Student Evaluation: 5.4 / 6.0.} \\
+
+2022 -- 2024 &
+\textbf{Teaching Assistant, BI 221 -- Principles of Biology: Cells (OSU)} \newline
+Taught across three academic terms. Introductory biology for majors. Covers core concepts of cell and molecular biology, including genetics, metabolism, and the flow of information from DNA to proteins. \newline
+\textit{Enrollment: 40--45 students} \sep \textit{Average Student Evaluation: 5.6 / 6.0.}
+
+\end{SectionTable}
+
+% --- Section: Service & Outreach ---
+\begin{SectionTable}{\headingfont Service \& Outreach}
+
+2024 -- Present &
+\textbf{Ad hoc reviewer} \newline
+\textit{Genetics} (2 reviews), \textit{BMC Ecology and Evolution} (1 review) \\
+
+2023 -- Present &
+\textbf{Integrative Biology Seminar Committee (Member)} \newline
+Collaborate closely with faculty in the Department of Integrative Biology to plan and execute the departmental Seminar Series, held each Fall term. Responsibilities include identifying and inviting speakers, coordinating schedules, managing communications, and supporting both logistical and promotional efforts. \\
+
+2024 -- 2026 &
+\textbf{Integrative Biology Seminar Technician} \newline
+Ran the hybrid broadcast and recording of departmental seminars, guest lectures, and thesis defenses, coordinating with speakers and faculty and troubleshooting in real time. \\
+
+2022 -- 2026 &
+\textbf{IBGSA Invited Speaker Committee (Member; Chair 2023 -- 2024)} \newline
+Collaborated with a team to organize and coordinate a departmental seminar featuring an invited external scholar, including managing logistics, promoting the event, and facilitating engagement between the speaker and attendees.
+
+\end{SectionTable}
+
+% --- Section: Professional Memberships ---
+\begin{SectionTable}{\headingfont Professional Memberships}
+
+2023 -- Present &
+American Society of Naturalists; Society for the Study of Evolution; Genetics Society of America
+
+\end{SectionTable}
+
+% --- End of CV! ---
+
+% Anchor for the "Page X of Y" footer
+\label{LastPage}
+
+\end{document}
